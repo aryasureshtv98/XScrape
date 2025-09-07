@@ -27,17 +27,16 @@ public class TestCases {
 
     @Test(priority=1)
     public void testCase01() throws Exception {
+        System.out.println("----Test Case 1: Collect Hockey Score Data started ----");
         driver.get("https://www.scrapethissite.com/pages/");
         w.click(By.linkText("Hockey Teams: Forms, Searching and Pagination"));
         System.out.println("The 'Hockey Teams: Forms, Searching and Pagination' page opens up.");
         Thread.sleep(2000);
         System.out.println("Starting hockey team data extraction...");
         ArrayList<HashMap<String, Object>> teamData = new ArrayList<>();
-
         for (int page = 1; page <= 4; page++) {
             List<WebElement> rows = w.findElements(By.cssSelector(".table tbody tr"));
             Thread.sleep(2000);
-
             for (int i = 1; i < rows.size(); i++) {
                 WebElement row = rows.get(i);
                 String teamName = row.findElement(By.xpath(".//td[@class='name']")).getText();
@@ -65,15 +64,17 @@ public class TestCases {
         System.out.println("Finished extracting hockey team data.");
         w.writeJson(teamData, "output/hockey-team-data.json");
         System.out.println("Hockey team data saved to output/hockey-team-data.json!");
+        System.out.println("---- Test Case 1 completed ----");
     }
 
     @Test(priority=2)
     public void testCase02() throws Exception {
+        
         driver.get("https://www.scrapethissite.com/pages/");
+        System.out.println("---- Test Case 2: Collect Film Award Data started ----");
         w.click(By.linkText("Oscar Winning Films: AJAX and Javascript"));
         System.out.println("The 'Oscar Winning Films: AJAX and Javascript' page is opened up.");
-
-         System.out.println("Starting Oscar winner data extraction...");
+        System.out.println("Starting Oscar winner data extraction...");
         ArrayList<HashMap<String, Object>> movieList = new ArrayList<>();
 
         List<WebElement> yearElements = w.findElements(By.cssSelector("div.col-md-12.text-center > a.year-link"));
@@ -110,7 +111,7 @@ public class TestCases {
 
             w.navigateBack(); 
         }
-          System.out.println("Finished extracting Oscar winner data.");    
+        System.out.println("Finished extracting Oscar winner data.");    
         String outputFile = "output/oscar-winner-data.json";
         w.writeJson(movieList, outputFile);
 
@@ -119,6 +120,7 @@ public class TestCases {
         Assert.assertTrue(file.length() > 0, "JSON file is empty");
 
         System.out.println("Oscar winner data saved to " + outputFile);
+        System.out.println("---- Test Case 2: Completed ----");
     }
 
     @BeforeTest
